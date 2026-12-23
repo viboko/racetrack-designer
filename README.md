@@ -28,9 +28,10 @@ The site will be available at <http://localhost:5173>.
 
 ## Checks
 
-The `ci` GitHub Actions workflow runs four independent checks on every push
-and pull request: `just lint`, `just typecheck test build`,
-`just check-accessibility`, and `just check-security`. Pushes to `main` that
+The `ci` GitHub Actions workflow runs three independent checks on every push
+and pull request: `just lint`, `just typecheck test build` and
+`just check-accessibility`. Pull requests also get a
+[dependency review](#security). Pushes to `main` that
 pass are deployed to GitHub Pages by the `deploy` workflow.
 
 ### Linting
@@ -74,6 +75,11 @@ Checks npm dependencies for known vulnerabilities with
 Vulnerabilities that don't apply (e.g. dev-only tooling with no fix
 available) are suppressed with a reason in [`osv-scanner.toml`](osv-scanner.toml)
 rather than silently ignored.
+
+CI doesn't run that scan. Its `check-security` job is a
+[dependency review](https://github.com/actions/dependency-review-action), which
+fails only if a pull request adds a version with a known vulnerability itself.
+Dependabot alerts watch the versions already on `main`.
 
 Separately, [Dependabot](.github/dependabot.yml) opens a PR weekly for any
 outdated npm package or GitHub Action.
