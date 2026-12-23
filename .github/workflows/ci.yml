@@ -54,16 +54,19 @@ jobs:
 
       - run: just check-accessibility
 
+  # Fails only if the pull request itself adds a version with a known
+  # vulnerability. Dependabot alerts watch what the main branch already uses, so
+  # a new advisory doesn't fail pull requests that have nothing to do with it.
+  # `just check-security` scans everything.
   check-security:
+    if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     steps:
       - uses: actions/checkout@v7
 
-      - uses: extractions/setup-just@v4
-
-      - name: Install osv-scanner
-        run: |
-          echo "/home/linuxbrew/.linuxbrew/bin" >> "$GITHUB_PATH"
-          /home/linuxbrew/.linuxbrew/bin/brew install osv-scanner
-
-      - run: just check-security
+      - uses: actions/dependency-review-action@v5.0.1
+        with:
+          fail-on-scopes: runtime, development, unknown
+          license-check: false
