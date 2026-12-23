@@ -33,3 +33,33 @@ reason = "Dev-only transitive dependency of pa11y-ci, only expanding paths from 
 id = "GHSA-wp8c-jm64-5g84" # parse5 7, via pa11y-ci -> cheerio
 ignoreUntil = 2027-03-22
 reason = "Dev-only transitive dependency of pa11y-ci (two consecutive low surrogates crash the parser; it only parses this repo's own built pages, so the worst case is a failed CI run); fix is in parse5 8.1.1, outside cheerio 1.2's ^7 range"
+
+[[IgnoredVulns]]
+id = "GHSA-42h4-gpjh-8xhf" # domutils 3, via pa11y-ci -> cheerio
+ignoreUntil = 2027-03-22
+reason = "Dev-only transitive dependency of pa11y-ci (excessive CPU use in removeSubsets(); pa11y-ci only uses it to read this site's own sitemap, so the worst case is a failed CI run); fix is in domutils 4.1.0, outside cheerio 1.2's ^3 range"
+
+[[IgnoredVulns]]
+id = "GHSA-67qx-9g9r-35qr" # domutils 3, via pa11y-ci -> cheerio
+ignoreUntil = 2027-03-22
+reason = "Dev-only transitive dependency of pa11y-ci (nested feed items multiply media objects in getFeed(); pa11y-ci only uses it to read this site's own sitemap, so the worst case is a failed CI run); fix is in domutils 4.1.0, outside cheerio 1.2's ^3 range"
+
+[[IgnoredVulns]]
+id = "GHSA-5pwf-qwq7-cwxj" # domutils 3, via pa11y-ci -> cheerio
+ignoreUntil = 2027-03-22
+reason = "Dev-only transitive dependency of pa11y-ci (deep nesting overflows the stack in findOne(), existsOne() and getElementById(); pa11y-ci only uses it to read this site's own sitemap, so the worst case is a failed CI run); fix is in domutils 4.1.0, outside cheerio 1.2's ^3 range"
+
+[[IgnoredVulns]]
+id = "GHSA-f3vc-4w2g-4762" # domutils 3, via pa11y-ci -> cheerio
+ignoreUntil = 2027-03-22
+reason = "Dev-only transitive dependency of pa11y-ci (deep nesting overflows the stack during text extraction; pa11y-ci only uses it to read this site's own sitemap, so the worst case is a failed CI run); fix is in domutils 4.1.0, outside cheerio 1.2's ^3 range"
+
+[[IgnoredVulns]]
+id = "GHSA-pvqx-4ghw-x6gp" # domutils 3, via pa11y-ci -> cheerio
+ignoreUntil = 2027-03-22
+reason = "Dev-only transitive dependency of pa11y-ci (quadratic time comparing the positions of deeply nested nodes; pa11y-ci only uses it to read this site's own sitemap, so the worst case is a failed CI run); fix is in domutils 4.1.0, outside cheerio 1.2's ^3 range"
+
+[[IgnoredVulns]]
+id = "GHSA-qx47-vpjg-465w" # domutils 3, via pa11y-ci -> cheerio
+ignoreUntil = 2027-03-22
+reason = "Dev-only transitive dependency of pa11y-ci (quadratic time in find() and findAll() on deep nesting; pa11y-ci only uses it to read this site's own sitemap, so the worst case is a failed CI run); fix is in domutils 4.1.0, outside cheerio 1.2's ^3 range"
