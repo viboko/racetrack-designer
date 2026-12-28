@@ -14,11 +14,11 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
-    "@lhci/cli": "^0.17.0",
+    "@lhci/cli": "^0.18.0",
     "eslint": "^10.17.0",
     "eslint-plugin-yml": "^3.10.1",
     "globals": "^17.15.0",
-    "html-validate": "^11.29.0",
+    "html-validate": "^11.30.0",
     "http-server": "^14.1.1",
     "jsdom": "^31.3.0",
     "markdownlint-cli": "^0.50.1",
